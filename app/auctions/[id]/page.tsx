@@ -1,7 +1,8 @@
 import { AuctionCard } from "@/components/auctions/AuctionCard";
 import { getAuctionById } from "@/lib/services/auctionsService";
 import { Suspense } from "react";
-import notFound from "./not-found";
+import { notFound } from "next/navigation";
+import { ApiError } from "@/lib/errors/ApiError";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -22,7 +23,11 @@ async function AuctionDetails({ params }: Props) {
   try {
     auction = await getAuctionById(id);
   } catch (error) {
-    if (error instanceof Error && error.message === "AUCTION_NOT_FOUND") {
+    if (error instanceof ApiError && error.status === 404) {
+      notFound();
+    }
+
+    if (error instanceof ApiError && error.status === 400) {
       notFound();
     }
 

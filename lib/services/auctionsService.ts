@@ -1,4 +1,5 @@
 import "server-only";
+import { handleApiError } from "./apiErrorHandler";
 
 const apiUrl = process.env.RETROBID_API_URL ?? "http://localhost:4000";
 
@@ -41,9 +42,7 @@ export async function getAllAuctions(
   );
 
   if (!response.ok) {
-    throw new Error(
-      `Failed to fetch auctions: ${response.status} ${response.statusText}`,
-    );
+    await handleApiError(response);
   }
 
   const result = await response.json();
@@ -58,14 +57,8 @@ export async function getAuctionById(id: string): Promise<Auction> {
     cache: "no-store",
   });
 
-  if (response.status === 404) {
-    throw new Error("AUCTION_NOT_FOUND");
-  }
-
   if (!response.ok) {
-    throw new Error(
-      `Failed to fetch auction: ${response.status} ${response.statusText}`,
-    );
+    await handleApiError(response);
   }
 
   const result = await response.json();

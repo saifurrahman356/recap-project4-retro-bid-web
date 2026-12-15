@@ -1,21 +1,21 @@
 import Link from "next/link";
-import { PackageX } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SearchX } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4 text-center">
-      <PackageX className="h-14 w-14 text-[#d85b45]" />
+    <main className="container mx-auto flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center">
+      <SearchX className="h-16 w-16 text-muted-foreground" />
 
-      <h2 className="text-3xl font-bold text-[#315b45]">Auction not found</h2>
+      <h1 className="text-3xl font-bold">Auction not found</h1>
 
       <p className="text-muted-foreground">
-        The auction you are looking for does not exist.
+        This auction may have been removed or the link is incorrect.
       </p>
 
-      <Button className="mt-2 bg-[#315b45] hover:bg-[#244735]">
-        <Link href="/auctions">Back to auctions</Link>
-      </Button>
-    </div>
+      <Link href="/" className="inline-flex">
+        <Button>Browse auctions</Button>
+      </Link>
+    </main>
   );
 }
