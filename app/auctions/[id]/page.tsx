@@ -1,8 +1,12 @@
 import { AuctionCard } from "@/components/auctions/AuctionCard";
-import { getAuctionById } from "@/lib/services/auctionsService";
+import {
+  getAuctionById,
+  getBidsByAuctionId,
+} from "@/lib/services/auctionsService";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ApiError } from "@/lib/errors/ApiError";
+import BidHistory from "@/components/bids/BidHistory";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -19,9 +23,11 @@ export default async function AuctionDetailsPage({ params }: Props) {
 async function AuctionDetails({ params }: Props) {
   const { id } = await params;
   let auction;
+  let bids;
 
   try {
     auction = await getAuctionById(id);
+    bids = await getBidsByAuctionId(id);
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) {
       notFound();
@@ -41,6 +47,7 @@ async function AuctionDetails({ params }: Props) {
             Auction Details for ID: {id}
           </h1>
           <AuctionCard auction={auction} />
+          <BidHistory bids={bids} auctionStatus={auction.status} />
         </div>
       </section>
     </main>
