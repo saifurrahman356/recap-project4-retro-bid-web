@@ -12,9 +12,13 @@ import type { PaginationMeta } from "@/lib/services/auctionsService";
 
 type AuctionPaginationProps = {
   meta: PaginationMeta;
+  status?: "open" | "closed";
 };
 
-export default function AuctionPagination({ meta }: AuctionPaginationProps) {
+export default function AuctionPagination({
+  meta,
+  status = "open",
+}: AuctionPaginationProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -28,7 +32,13 @@ export default function AuctionPagination({ meta }: AuctionPaginationProps) {
     params.set("page", String(nextPage));
     params.set("limit", String(limit));
 
-    router.push(`/auctions?${params.toString()}`);
+    if (status === "closed") {
+      params.set("status", "closed");
+    } else {
+      params.delete("status");
+    }
+
+    router.push(`/?${params.toString()}`);
   }
 
   const start = total === 0 ? 0 : (page - 1) * limit + 1;
