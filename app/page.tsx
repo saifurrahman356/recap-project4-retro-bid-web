@@ -1,5 +1,7 @@
 import AuctionsList from "./auctions/AuctionsList";
-
+import { DEFAULT_AUCTIONS_PAGE, DEFAULT_AUCTIONS_LIMIT } from "@/lib/constants";
 export default function Home() {
-  return <AuctionsList page={1} limit={3} />;
+  return (
+    <AuctionsList page={DEFAULT_AUCTIONS_PAGE} limit={DEFAULT_AUCTIONS_LIMIT} />
+  );
 }

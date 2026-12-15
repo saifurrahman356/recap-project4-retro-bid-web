@@ -1,13 +1,17 @@
 import { getAllAuctions } from "@/lib/services/auctionsService";
 import { AuctionListCard } from "@/components/auctions/AuctionListCard";
 import AuctionPagination from "@/components/auctions/AuctionPagination";
+import { DEFAULT_AUCTIONS_LIMIT, DEFAULT_AUCTIONS_PAGE } from "@/lib/constants";
 
 type Props = {
   page?: number;
   limit?: number;
 };
 
-export default async function AuctionsList({ page = 1, limit = 10 }: Props) {
+export default async function AuctionsList({
+  page = DEFAULT_AUCTIONS_PAGE,
+  limit = DEFAULT_AUCTIONS_LIMIT,
+}: Props) {
   const result = await getAllAuctions(page, limit);
 
   return (

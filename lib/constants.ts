@@ -1,0 +1,2 @@
+export const DEFAULT_AUCTIONS_LIMIT = 3;
+export const DEFAULT_AUCTIONS_PAGE = 1;
