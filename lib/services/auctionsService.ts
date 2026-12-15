@@ -31,7 +31,7 @@ export type PagedAuction = {
 export async function getAllAuctions(
   page = 1,
   limit = 3,
-  status?: string,
+  status = "open",
 ): Promise<PagedAuction> {
   const response = await fetch(
     `${apiUrl}/auctions?page=${page}&limit=${limit}${status ? `&status=${status}` : ""}`,
