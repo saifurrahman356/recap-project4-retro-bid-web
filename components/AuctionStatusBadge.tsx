@@ -1,18 +1,16 @@
 import { cn } from "cn";
 
-type StatusBadgeProps = {
+type AuctionStatusProps = {
   status: string;
 };
 
 const statusStyles: Record<string, string> = {
-  active: "bg-green-100 text-green-700",
-  accepted: "bg-blue-100 text-blue-700",
-  denied: "bg-red-100 text-red-700",
-  fulfilled: "bg-gray-100 text-gray-700",
+  open: "bg-green-100 text-green-700",
+  closed: "bg-gray-100 text-gray-700",
   default: "bg-muted text-muted-foreground",
 };
 
-export default function StatusBadge({ status }: StatusBadgeProps) {
+export default function AuctionStatusBadge({ status }: AuctionStatusProps) {
   return (
     <span
       className={cn(
