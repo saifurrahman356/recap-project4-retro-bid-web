@@ -3,6 +3,8 @@ import { handleApiError } from "./apiErrorHandler";
 
 const apiUrl = process.env.RETROBID_API_URL ?? "http://localhost:4000";
 
+export type AuctionStatus = "open" | "closed";
+
 export type Auction = {
   id: string;
   title: string;
@@ -12,9 +14,16 @@ export type Auction = {
   endsAt: string;
   createdAt: string;
   seller: string;
-  status: string;
+  status: AuctionStatus;
   bidCount: number;
   winner: string | null;
+};
+
+export type Bid = {
+  id: string;
+  bidder: string;
+  amountInCents: number;
+  createdAt: string;
 };
 
 export type PaginationMeta = {
@@ -32,7 +41,7 @@ export type PagedAuction = {
 export async function getAllAuctions(
   page = 1,
   limit = 3,
-  status = "open",
+  status: AuctionStatus = "open",
 ): Promise<PagedAuction> {
   const response = await fetch(
     `${apiUrl}/auctions?page=${page}&limit=${limit}${status ? `&status=${status}` : ""}`,
@@ -54,6 +63,20 @@ export async function getAllAuctions(
 
 export async function getAuctionById(id: string): Promise<Auction> {
   const response = await fetch(`${apiUrl}/auctions/${id}`, {
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    await handleApiError(response);
+  }
+
+  const result = await response.json();
+  console.log(result);
+  return result;
+}
+
+export async function getBidsByAuctionId(auctionId: string): Promise<Bid[]> {
+  const response = await fetch(`${apiUrl}/auctions/${auctionId}/bids`, {
     cache: "no-store",
   });
 
