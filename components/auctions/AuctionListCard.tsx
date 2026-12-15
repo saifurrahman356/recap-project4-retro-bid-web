@@ -19,6 +19,8 @@ export function AuctionListCard({ auction }: AuctionListCardProps) {
       ? auction.currentPriceInCents
       : auction.startingPriceInCents;
 
+  const now = new Date().getTime();
+
   return (
     <Card className="group overflow-hidden rounded-xl border-border/70 transition-all hover:border-primary/40 hover:shadow-md">
       <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
@@ -60,7 +62,7 @@ export function AuctionListCard({ auction }: AuctionListCardProps) {
 
             <span className="flex items-center gap-1">
               <Clock className="size-3.5" />
-              {getTimeRemaining(auction.endsAt)}
+              {getTimeRemaining(auction.endsAt, now)}
             </span>
           </div>
         </div>

@@ -19,6 +19,8 @@ type AuctionCardProps = {
 export function AuctionCard({ auction }: AuctionCardProps) {
   const auctionUrl = `/auctions/${auction.id}`;
 
+  const now = new Date().getTime();
+
   return (
     <Card className="group overflow-hidden rounded-2xl border-border/70 bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
       {/* Image */}
@@ -90,7 +92,7 @@ export function AuctionCard({ auction }: AuctionCardProps) {
       <CardFooter className="flex items-center justify-between border-t bg-muted/30 px-5 py-4">
         <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
           <Clock className="size-4" />
-          {getTimeRemaining(auction.endsAt)}
+          {getTimeRemaining(auction.endsAt, now)}
         </span>
       </CardFooter>
     </Card>
