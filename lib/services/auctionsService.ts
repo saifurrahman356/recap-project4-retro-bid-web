@@ -46,7 +46,11 @@ export async function getAllAuctions(
     );
   }
 
-  return response.json();
+  const result = await response.json();
+
+  console.log(result);
+
+  return result;
 }
 
 export async function getAuctionById(id: string): Promise<Auction> {
@@ -64,5 +68,7 @@ export async function getAuctionById(id: string): Promise<Auction> {
     );
   }
 
-  return response.json();
+  const result = await response.json();
+  console.log(result);
+  return result;
 }

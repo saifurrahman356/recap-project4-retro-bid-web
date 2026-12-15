@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, Clock, Gavel, UserRound } from "lucide-react";
+import { ArrowUpRight, Clock, Gavel, Trophy, UserRound } from "lucide-react";
 import type { Auction } from "@/lib/services/auctionsService";
 import { formatPrice, getTimeRemaining } from "@/lib/auctionsUtils";
 import AuctionStatusBadge from "../AuctionStatusBadge";
@@ -64,6 +64,12 @@ export function AuctionListCard({ auction }: AuctionListCardProps) {
               <Clock className="size-3.5" />
               {getTimeRemaining(auction.endsAt, now)}
             </span>
+            {auction.status === "closed" && (
+              <span className="flex items-center gap-1">
+                <Trophy className="size-3.5" />
+                {auction.winner ?? "nobody bids"}
+              </span>
+            )}
           </div>
         </div>
 
