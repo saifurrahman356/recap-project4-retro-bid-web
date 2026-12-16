@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Clock, Trophy, Gavel } from "lucide-react";
 import { formatPrice } from "@/lib/auctionsUtils";
-
 import type { AuctionStatus } from "@/lib/services/auctionsService";
 import { useRouter } from "next/navigation";
 

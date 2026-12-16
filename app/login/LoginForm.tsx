@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 
 import { Eye, EyeOff, LogIn } from "lucide-react";
-import { loginAction } from "@/lib/services/loginAction";
+import { loginAction } from "@/lib/actions/loginAction";
 
 type LoginFormValues = {
   username: string;

@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import type { Bid } from "@/lib/services/auctionsService";
+
 import { formatPrice } from "@/lib/auctionsUtils";
+import { Bid } from "@/lib/services/auctionsService";
 import { Gavel, Trophy } from "lucide-react";
 
 type BidHistoryProps = {

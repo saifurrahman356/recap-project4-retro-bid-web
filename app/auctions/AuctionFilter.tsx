@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import type { Auction } from "../../lib/services/auctionsService";
 import {
   Select,
   SelectContent,
@@ -10,6 +9,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { AuctionListCard } from "@/components/auctions/AuctionListCard";
+import { Auction } from "@/lib/services/auctionsService";
 export default function AuctionFilter({ auctions }: { auctions: Auction[] }) {
   const [status, setStatus] = useState("all");
 

@@ -1,3 +1,4 @@
+import type { Auction } from "@/lib/services/auctionsService";
 import Link from "next/link";
 import {
   Card,
@@ -6,7 +7,6 @@ import {
   CardHeader,
 } from "@/components/ui/card";
 
-import type { Auction } from "@/lib/services/auctionsService";
 import AuctionStatusBadge from "@/components/AuctionStatusBadge";
 import WatchlistButton from "./WatchlistButton";
 import { formatPrice } from "@/lib/auctionsUtils";
