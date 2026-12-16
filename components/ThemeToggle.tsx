@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
-  TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Moon, Sun } from "lucide-react";
@@ -16,23 +15,23 @@ export function ThemeToggle() {
   const isDark = resolvedTheme === "dark";
 
   return (
-    <TooltipProvider>
-      <Tooltip>
-        <TooltipTrigger>
+    <Tooltip>
+      <TooltipTrigger
+        render={
           <Button
             variant="outline"
             size="icon"
             onClick={() => setTheme(isDark ? "light" : "dark")}
-            aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-          >
-            {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-          </Button>
-        </TooltipTrigger>
+            aria-label="Toggle theme"
+          />
+        }
+      >
+        {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+      </TooltipTrigger>
 
-        <TooltipContent>
-          Switch to {isDark ? "light" : "dark"} mode
-        </TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
+      <TooltipContent>
+        Switch to {isDark ? "light" : "dark"} mode
+      </TooltipContent>
+    </Tooltip>
   );
 }
