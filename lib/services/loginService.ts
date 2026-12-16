@@ -37,7 +37,7 @@ export async function loginUser(
     }
 
     if (result.accessToken) {
-      startSession(result.accessToken);
+      await startSession(result.accessToken);
     } else {
       return {
         success: false,

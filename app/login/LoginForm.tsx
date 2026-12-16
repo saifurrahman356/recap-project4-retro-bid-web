@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 
 import { Eye, EyeOff, LogIn } from "lucide-react";
-import { loginUser } from "@/lib/services/loginService";
+import { loginAction } from "@/lib/services/loginAction";
 
 type LoginFormValues = {
   username: string;
@@ -26,7 +26,7 @@ export default function LoginForm() {
   async function onSubmit(data: LoginFormValues) {
     setServerError(null);
 
-    const result = await loginUser(data);
+    const result = await loginAction(data);
 
     if (!result.success) {
       setServerError(result.message ?? "An unexpected error occurred.");
