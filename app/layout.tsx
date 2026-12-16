@@ -30,12 +30,6 @@ export const metadata: Metadata = {
     "Discover unique items, place bids, and win amazing auctions on RetroBid.",
 };
 
-const navigation = [
-  { label: "Auctions", href: "/auctions" },
-  { label: "My Bids", href: "/my-bids" },
-  { label: "Watchlist", href: "/watchlists" },
-];
-
 export default async function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {

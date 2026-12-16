@@ -5,8 +5,8 @@ function formatPrice(cents: number) {
   }).format(cents / 100);
 }
 
-function getTimeRemaining(endsAt: string) {
-  const diff = new Date(endsAt).getTime() - Date.now();
+function getTimeRemaining(endsAt: string, now: number) {
+  const diff = new Date(endsAt).getTime() - now;
 
   if (diff <= 0) return "Ended";
 
