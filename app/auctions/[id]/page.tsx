@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ApiError } from "@/lib/errors/ApiError";
 import BidHistory from "@/components/bids/BidHistory";
+import { getCurrentUser } from "@/lib/services/sessionService";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -24,10 +25,12 @@ async function AuctionDetails({ params }: Props) {
   const { id } = await params;
   let auction;
   let bids;
+  let currentUser = null;
 
   try {
     auction = await getAuctionById(id);
     bids = await getBidsByAuctionId(id);
+    currentUser = await getCurrentUser();
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) {
       notFound();
@@ -47,7 +50,15 @@ async function AuctionDetails({ params }: Props) {
             Auction Details for ID: {id}
           </h1>
           <AuctionCard auction={auction} />
-          <BidHistory bids={bids} auctionStatus={auction.status} />
+          <BidHistory
+            bids={bids}
+            auctionStatus={auction.status}
+            auctionId={auction.id}
+            seller={auction.seller}
+            currentUser={currentUser?.username}
+            currentPriceInCents={auction.currentPriceInCents}
+            startingPriceInCents={auction.startingPriceInCents}
+          />
         </div>
       </section>
     </main>
