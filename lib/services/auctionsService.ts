@@ -1,7 +1,6 @@
 import "server-only";
 import { handleApiError } from "./apiErrorHandler";
-
-const apiUrl = process.env.RETROBID_API_URL ?? "http://localhost:4000";
+import { apiUrl } from "./types";
 
 export type AuctionStatus = "open" | "closed";
 
