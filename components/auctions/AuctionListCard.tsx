@@ -15,6 +15,7 @@ type AuctionListCardProps = {
 export function AuctionListCard({ auction }: AuctionListCardProps) {
   const auctionUrl = `/auctions/${auction.id}`;
 
+  const isEditable = auction.status === "open";
   const currentPrice =
     auction.currentPriceInCents > 0
       ? auction.currentPriceInCents
@@ -86,7 +87,7 @@ export function AuctionListCard({ auction }: AuctionListCardProps) {
           </div>
 
           <div className="flex items-center gap-2">
-            <WatchlistButton />
+            <WatchlistButton disabled={!isEditable} />
 
             <Button size="sm" className="rounded-full">
               <Link href={auctionUrl}>

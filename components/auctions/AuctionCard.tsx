@@ -21,6 +21,8 @@ type AuctionCardProps = {
 export function AuctionCard({ auction }: AuctionCardProps) {
   const auctionUrl = `/auctions/${auction.id}`;
 
+  const isEditable = auction.status === "open";
+
   return (
     <Card className="group overflow-hidden rounded-2xl border-border/70 bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
       {/* Image */}
@@ -38,7 +40,7 @@ export function AuctionCard({ auction }: AuctionCardProps) {
         </div>
 
         <div className="absolute right-4 top-4">
-          <WatchlistButton />
+          <WatchlistButton disabled={!isEditable} />
         </div>
       </div>
 
