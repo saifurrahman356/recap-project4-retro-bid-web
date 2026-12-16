@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, Clock, Gavel, Trophy, UserRound } from "lucide-react";
+import { ArrowUpRight, Gavel, Trophy, UserRound } from "lucide-react";
 import type { Auction } from "@/lib/services/auctionsService";
-import { formatPrice, getTimeRemaining } from "@/lib/auctionsUtils";
+import { formatPrice } from "@/lib/auctionsUtils";
 import AuctionStatusBadge from "../AuctionStatusBadge";
 import WatchlistButton from "./WatchlistButton";
+import AuctionTimeLeft from "./AuctionTimeLeft";
 
 type AuctionListCardProps = {
   auction: Auction;
@@ -18,8 +19,6 @@ export function AuctionListCard({ auction }: AuctionListCardProps) {
     auction.currentPriceInCents > 0
       ? auction.currentPriceInCents
       : auction.startingPriceInCents;
-
-  const now = new Date().getTime();
 
   return (
     <Card className="group overflow-hidden rounded-xl border-border/70 transition-all hover:border-primary/40 hover:shadow-md">
@@ -61,8 +60,7 @@ export function AuctionListCard({ auction }: AuctionListCardProps) {
             </span>
 
             <span className="flex items-center gap-1">
-              <Clock className="size-3.5" />
-              {getTimeRemaining(auction.endsAt, now)}
+              <AuctionTimeLeft endsAt={auction.endsAt} />
             </span>
             {auction.status === "closed" && (
               <span className="flex items-center gap-1">

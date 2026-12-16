@@ -9,9 +9,10 @@ import {
 import type { Auction } from "@/lib/services/auctionsService";
 import AuctionStatusBadge from "@/components/AuctionStatusBadge";
 import WatchlistButton from "./WatchlistButton";
-import { formatPrice, getTimeRemaining } from "@/lib/auctionsUtils";
-import { Gavel, UserRound, Clock } from "lucide-react";
+import { formatPrice } from "@/lib/auctionsUtils";
+import { Gavel, UserRound } from "lucide-react";
 import AuctionTimer from "./AuctionTimer";
+import AuctionTimeLeft from "./AuctionTimeLeft";
 
 type AuctionCardProps = {
   auction: Auction;
@@ -19,8 +20,6 @@ type AuctionCardProps = {
 
 export function AuctionCard({ auction }: AuctionCardProps) {
   const auctionUrl = `/auctions/${auction.id}`;
-
-  const now = new Date().getTime();
 
   return (
     <Card className="group overflow-hidden rounded-2xl border-border/70 bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
@@ -92,8 +91,7 @@ export function AuctionCard({ auction }: AuctionCardProps) {
 
       <CardFooter className="flex items-center justify-between border-t bg-muted/30 px-5 py-0">
         <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-          <Clock className="size-4" />
-          {getTimeRemaining(auction.endsAt, now)}
+          <AuctionTimeLeft endsAt={auction.endsAt} />
         </span>
         <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
           <AuctionTimer
