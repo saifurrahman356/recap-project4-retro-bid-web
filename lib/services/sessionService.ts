@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { apiUrl, CurrentUser } from "./types";
 
 const TOKEN_COOKIE = "retrobid_token";
 
@@ -22,4 +23,29 @@ export async function startSession(token: string): Promise<void> {
 export async function endSession(): Promise<void> {
   const cookieStore = await cookies();
   cookieStore.delete(TOKEN_COOKIE);
+}
+
+export async function getCurrentUser(): Promise<CurrentUser | null> {
+  const token = await getToken();
+
+  if (!token) {
+    return null;
+  }
+
+  try {
+    const response = await fetch(`${apiUrl}/auth/me`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      return null;
+    }
+
+    return response.json() as Promise<CurrentUser>;
+  } catch {
+    return null;
+  }
 }
