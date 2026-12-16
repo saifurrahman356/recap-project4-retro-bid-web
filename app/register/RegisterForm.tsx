@@ -4,6 +4,9 @@ import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { registerUser } from "@/lib/services/registrationService";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 type RegisterFormValues = {
   username: string;
@@ -53,8 +56,8 @@ export default function RegisterForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       <div className="space-y-2">
-        <label htmlFor="username">Username</label>
-        <input
+        <Label htmlFor="username">Username</Label>
+        <Input
           id="username"
           {...register("username", {
             required: "Username is required.",
@@ -69,7 +72,7 @@ export default function RegisterForm() {
           })}
           placeholder="Choose a username"
           autoComplete="username"
-          className="w-full rounded-md border px-3 py-2"
+          className="w-full"
         />
         {errors.username && (
           <p className="text-sm text-destructive">{errors.username.message}</p>
@@ -77,8 +80,8 @@ export default function RegisterForm() {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="password">Password</label>
-        <input
+        <Label htmlFor="password">Password</Label>
+        <Input
           id="password"
           type="password"
           {...register("password", {
@@ -90,7 +93,7 @@ export default function RegisterForm() {
           })}
           placeholder="At least 15 characters"
           autoComplete="new-password"
-          className="w-full rounded-md border px-3 py-2"
+          className="w-full"
         />
         {errors.password && (
           <p className="text-sm text-destructive">{errors.password.message}</p>
@@ -98,8 +101,8 @@ export default function RegisterForm() {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="confirmPassword">Confirm password</label>
-        <input
+        <Label htmlFor="confirmPassword">Confirm password</Label>
+        <Input
           id="confirmPassword"
           type="password"
           {...register("confirmPassword", {
@@ -109,7 +112,7 @@ export default function RegisterForm() {
           })}
           placeholder="Confirm your password"
           autoComplete="new-password"
-          className="w-full rounded-md border px-3 py-2"
+          className="w-full"
         />
         {errors.confirmPassword && (
           <p className="text-sm text-destructive">
@@ -124,13 +127,13 @@ export default function RegisterForm() {
         </p>
       )}
 
-      <button
+      <Button
         type="submit"
         disabled={isSubmitting}
         className="w-full rounded-md bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50"
       >
         {isSubmitting ? "Creating account..." : "Create account"}
-      </button>
+      </Button>
     </form>
   );
 }
