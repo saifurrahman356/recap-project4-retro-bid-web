@@ -30,18 +30,24 @@ export default function RegisterForm() {
   async function onSubmit(data: RegisterFormValues) {
     setServerError(null);
 
-    const result = await registerUser({
-      username: data.username,
-      password: data.password,
-    });
+    try {
+      const result = await registerUser({
+        username: data.username,
+        password: data.password,
+      });
 
-    if (!result.success) {
-      setServerError(result.message);
-      return;
+      if (!result.success) {
+        setServerError(
+          result.message ?? "Registration failed. Please try again.",
+        );
+        return;
+      }
+
+      router.replace("/login");
+      router.refresh();
+    } catch {
+      setServerError("Unable to connect to RetroBid. Please try again.");
     }
-
-    router.replace("/");
-    router.refresh();
   }
 
   return (

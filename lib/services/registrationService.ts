@@ -5,7 +5,9 @@ type RegisterInput = {
   password: string;
 };
 
-export async function registerUser(data: RegisterInput) {
+export async function registerUser(
+  data: RegisterInput,
+): Promise<{ success: boolean; message?: string }> {
   try {
     const response = await fetch(`${apiUrl}/auth/register`, {
       method: "POST",
