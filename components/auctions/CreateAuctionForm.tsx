@@ -44,7 +44,7 @@ export default function CreateAuctionForm() {
       title: values.title,
       description: values.description,
       startingPriceInCents: Math.round(Number(values.startingPrice) * 100),
-      endsAt: values.endsAt || undefined,
+      endsAt: values.endsAt ? new Date(values.endsAt).toISOString() : undefined,
     };
 
     try {
