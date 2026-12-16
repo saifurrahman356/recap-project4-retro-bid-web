@@ -1,6 +1,7 @@
 import "server-only";
-import { handleApiError } from "./apiErrorHandler";
 import { apiUrl } from "./types";
+import { handleApiError } from "./apiErrorHandler";
+import { getToken } from "./sessionService";
 
 export type AuctionStatus = "open" | "closed";
 
@@ -73,6 +74,29 @@ export async function getAuctionById(id: string): Promise<Auction> {
 export async function getBidsByAuctionId(auctionId: string): Promise<Bid[]> {
   const response = await fetch(`${apiUrl}/auctions/${auctionId}/bids`, {
     cache: "no-store",
+  });
+
+  if (!response.ok) {
+    await handleApiError(response);
+  }
+
+  const result = await response.json();
+  return result;
+}
+
+export async function createAuction(payload: {
+  title: string;
+  description: string;
+  startingPriceInCents: number;
+  endsAt?: string;
+}): Promise<Auction> {
+  const response = await fetch(`${apiUrl}/auctions`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${await getToken()}`,
+    },
+    body: JSON.stringify(payload),
   });
 
   if (!response.ok) {
